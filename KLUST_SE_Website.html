@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Engineering @ KLUST — Beyond Borders</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy:   #0F1F3D;
+    --navy2:  #1A3260;
+    --amber:  #E8A020;
+    --amber2: #F5C045;
+    --cream:  #F9F5EE;
+    --cream2: #F0EAD6;
+    --white:  #FFFFFF;
+    --text:   #1A1A2E;
+    --muted:  #5A6074;
+    --light:  #E8EDF5;
+    --serif:  'Fraunces', Georgia, serif;
+    --sans:   'Plus Jakarta Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15,31,61,0.96);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    border-bottom: 1px solid rgba(232,160,32,0.25);
+  }
+
+  .nav-brand {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-brand span { color: var(--amber); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--amber2); }
+
+  .nav-cta {
+    background: var(--amber);
+    color: var(--navy) !important;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--amber2) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(26,50,96,0.8) 0%, transparent 70%),
+      linear-gradient(135deg, rgba(232,160,32,0.06) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-label {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    background: rgba(232,160,32,0.12);
+    border: 1px solid rgba(232,160,32,0.3);
+    padding: 6px 14px;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--amber2);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--amber);
+    color: var(--navy);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--amber2); transform: translateY(-1px); }
+
+  .btn-ghost {
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.85);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover { border-color: var(--amber); color: var(--amber2); }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .stat-box {
+    background: rgba(15,31,61,0.7);
+    padding: 2rem 1.75rem;
+    text-align: center;
+  }
+
+  .stat-box:nth-child(1) { border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .stat-box:nth-child(2) { border-bottom: 1px solid rgba(255,255,255,0.08); border-left: 1px solid rgba(255,255,255,0.08); }
+  .stat-box:nth-child(4) { border-left: 1px solid rgba(255,255,255,0.08); }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: var(--amber);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .hero-quote {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 2rem;
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .hero-quote blockquote {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+  }
+
+  .hero-quote cite {
+    font-style: normal;
+    font-size: 0.8rem;
+    color: var(--amber);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 90px 5%; }
+
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--navy2); }
+
+  .section-lead {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 640px;
+    line-height: 1.75;
+    margin-bottom: 3rem;
+  }
+
+  /* ── PROGRAMME OVERVIEW ── */
+  #overview { background: var(--cream); }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .overview-text p {
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    line-height: 1.8;
+  }
+
+  .highlight-card {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 16px;
+    padding: 2rem 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .highlight-card::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 140px; height: 140px;
+    background: radial-gradient(circle, rgba(232,160,32,0.2), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .highlight-card h3 {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    color: var(--white);
+  }
+
+  .highlight-list { list-style: none; }
+
+  .highlight-list li {
+    padding: 0.65rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.92rem;
+    color: rgba(255,255,255,0.8);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .highlight-list li::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--amber);
+    flex-shrink: 0;
+  }
+
+  .highlight-list li:last-child { border-bottom: none; }
+
+  .student-voice {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: rgba(232,160,32,0.1);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .student-voice p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--navy) !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .student-voice cite {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--amber) !important;
+    font-style: normal;
+  }
+
+  /* ── ENTRY REQUIREMENTS ── */
+  #entry { background: var(--white); }
+
+  .entry-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .entry-card {
+    border: 1.5px solid var(--light);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .entry-card:hover { border-color: var(--amber); transform: translateY(-2px); }
+
+  .entry-card-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: rgba(232,160,32,0.12);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+
+  .entry-card h4 {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.6rem;
+  }
+
+  .entry-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .entry-card .grade-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--amber);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 5px;
+    margin-top: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  .entry-note {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    border-left: 3px solid var(--amber);
+  }
+
+  .entry-note strong { color: var(--navy); }
+
+  /* ── COURSE STRUCTURE ── */
+  #courses { background: var(--navy); }
+
+  #courses .section-title { color: var(--white); }
+  #courses .section-lead { color: rgba(255,255,255,0.6); }
+  #courses .section-label { color: var(--amber2); }
+
+  .year-tabs {
+    display: flex; gap: 0.5rem; margin-bottom: 2.5rem; flex-wrap: wrap;
+  }
+
+  .year-tab {
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.6);
+    background: transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+
+  .year-tab.active {
+    background: var(--amber);
+    color: var(--navy);
+    border-color: var(--amber);
+  }
+
+  .year-tab:hover:not(.active) {
+    border-color: rgba(255,255,255,0.4);
+    color: rgba(255,255,255,0.9);
+  }
+
+  .year-content { display: none; }
+  .year-content.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+
+  .module-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    transition: background 0.2s;
+  }
+
+  .module-card:hover { background: rgba(232,160,32,0.08); border-color: rgba(232,160,32,0.3); }
+
+  .module-code {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--amber);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+  }
+
+  .module-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+  }
+
+  .module-desc {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.5;
+  }
+
+  .course-insight {
+    margin-top: 3rem;
+    padding: 1.5rem 2rem;
+    background: rgba(232,160,32,0.08);
+    border: 1px solid rgba(232,160,32,0.2);
+    border-radius: 12px;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.7);
+    font-style: italic;
+    font-family: var(--serif);
+  }
+
+  .course-insight strong { color: var(--amber); font-style: normal; font-family: var(--sans); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; display: block; margin-bottom: 0.4rem; }
+
+  /* ── CAREERS ── */
+  #careers { background: var(--cream); }
+
+  .careers-split {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .career-roles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .role-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+    background: var(--white);
+    border: 1.5px solid var(--light);
+    transition: border-color 0.2s;
+  }
+
+  .role-pill:hover { border-color: var(--amber); }
+
+  .role-pill-left { display: flex; align-items: center; gap: 12px; }
+
+  .role-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--amber);
+    flex-shrink: 0;
+  }
+
+  .role-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .role-salary {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--amber);
+    background: rgba(232,160,32,0.1);
+    padding: 3px 10px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+
+  .careers-right h3 {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+
+  .careers-right p {
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    line-height: 1.8;
+    font-size: 0.95rem;
+  }
+
+  .company-logos {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem;
+  }
+
+  .company-tag {
+    padding: 6px 14px;
+    background: var(--navy);
+    color: rgba(255,255,255,0.8);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── STUDENT LIFE ── */
+  #life { background: var(--white); }
+
+  .life-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .life-card {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1.5px solid var(--light);
+    transition: transform 0.2s;
+  }
+
+  .life-card:hover { transform: translateY(-3px); }
+
+  .life-card-img {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+
+  .life-card-img.c1 { background: linear-gradient(135deg, #0F1F3D 0%, #1A3260 100%); }
+  .life-card-img.c2 { background: linear-gradient(135deg, #1A3260 0%, #2a4a80 100%); }
+  .life-card-img.c3 { background: linear-gradient(135deg, #2a3a1a 0%, #3a5a20 100%); }
+  .life-card-img.c4 { background: linear-gradient(135deg, #3D1F0F 0%, #6a3010 100%); }
+  .life-card-img.c5 { background: linear-gradient(135deg, #1a1a3D 0%, #2a2a60 100%); }
+  .life-card-img.c6 { background: linear-gradient(135deg, #0F2D3D 0%, #104a5a 100%); }
+
+  .life-card-body { padding: 1.25rem 1.5rem; }
+
+  .life-card-body h4 {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+
+  .life-card-body p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .life-testimonials {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .testimonial {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 1.75rem;
+    position: relative;
+  }
+
+  .testimonial::before {
+    content: '"';
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    font-family: var(--serif);
+    font-size: 4rem;
+    color: var(--amber);
+    opacity: 0.3;
+    line-height: 1;
+  }
+
+  .testimonial p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 1rem;
+    font-style: italic;
+    font-family: var(--serif);
+  }
+
+  .testimonial-author {
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .author-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--amber);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .author-year {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy); }
+
+  #contact .section-title { color: var(--white); }
+  #contact .section-lead { color: rgba(255,255,255,0.6); }
+  #contact .section-label { color: var(--amber2); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  .form-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+    resize: none;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--amber); }
+
+  .form-group select option { background: var(--navy); color: var(--white); }
+
+  .btn-submit {
+    background: var(--amber);
+    color: var(--navy);
+    padding: 14px 32px;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    align-self: flex-start;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-submit:hover { background: var(--amber2); }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .contact-info h3 {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 1.25rem;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .detail-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    background: rgba(232,160,32,0.15);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+  }
+
+  .detail-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--amber);
+    margin-bottom: 3px;
+  }
+
+  .detail-value {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+  }
+
+  .apply-cta {
+    background: var(--amber);
+    border-radius: 12px;
+    padding: 1.75rem;
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  .apply-cta p {
+    font-size: 0.85rem;
+    color: var(--navy);
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+
+  .apply-cta h4 {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+
+  .apply-cta a {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--amber);
+    padding: 12px 28px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.2s;
+  }
+
+  .apply-cta a:hover { background: var(--navy2); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080F1E;
+    padding: 3rem 5%;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  footer .footer-brand {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  footer .footer-brand span { color: var(--amber); }
+
+  footer p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 0.3rem;
+  }
+
+  footer .footer-names {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.25);
+    margin-top: 0.75rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-label { animation: fadeUp 0.5s ease both; }
+  .hero h1    { animation: fadeUp 0.5s 0.1s ease both; }
+  .hero-desc  { animation: fadeUp 0.5s 0.2s ease both; }
+  .hero-btns  { animation: fadeUp 0.5s 0.3s ease both; }
+  .hero-stats { animation: fadeUp 0.6s 0.2s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-grid, .overview-grid, .careers-split, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .entry-grid, .life-grid { grid-template-columns: 1fr 1fr; }
+    .life-testimonials { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-quote { flex-direction: column; gap: 0.5rem; }
+  }
+
+  @media (max-width: 600px) {
+    .entry-grid, .life-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .year-content.active { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#"><span>SE</span> @ KLUST</a>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#entry">Entry</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#careers">Careers</a></li>
+    <li><a href="#life">Campus Life</a></li>
+    <li><a href="#contact" class="nav-cta">Apply Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-label">KLUST · Faculty of Computing & IT</div>
+      <h1>Build the Software That <em>Shapes Tomorrow.</em></h1>
+      <p class="hero-desc">The Degree in Software Engineering at KLUST is where technical rigour meets real-world practice. Three years. Four pillars: design, build, test, deploy. One career that never gets boring.</p>
+      <div class="hero-btns">
+        <a href="#overview" class="btn-primary">Explore the Programme</a>
+        <a href="#contact" class="btn-ghost">Talk to a Student</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Years Full-Time</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">95%</div>
+        <div class="stat-label">Graduate Employment</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Core Modules</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">English Medium</div>
+      </div>
+    </div>
+    <div class="hero-quote">
+      <blockquote>"I chose KLUST because it felt like a real programme — not just theory. By semester two I was already building things I could actually show people."</blockquote>
+      <cite>— Siham, Year 1 SE Student</cite>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="section-inner">
+    <div class="section-label">Programme Overview</div>
+    <h2 class="section-title">What is <em>Software Engineering</em> at KLUST?</h2>
+    <p class="section-lead">It is not just learning how to code. It is learning how to think like a developer, collaborate like a professional, and build like someone with something to prove.</p>
+    <div class="overview-grid">
+      <div class="overview-text">
+        <p>The Bachelor of Computer Science (Hons) in Software Engineering at KLUST is a three-year full-time programme accredited by the Malaysian Qualifications Agency (MQA). It is delivered entirely in English, on a modern campus in Putrajaya, with access to dedicated computer labs, a collaborative project space, and an active faculty who genuinely know their industry.</p>
+        <p>What makes this programme different from a generic IT degree is the engineering mindset it instills. You are not just writing code — you are managing requirements, designing systems, working in teams under real constraints, and delivering software that functions. The 12-week capstone project in your final year is not a theoretical exercise. It is a real brief, with a real deadline, producing something you can put in a portfolio.</p>
+        <p>The programme is structured around four pillars: Systems Thinking, Software Design & Architecture, Development & Testing, and Professional Practice. By the time you graduate, you will not just know how to build software — you will know how to build software that works, in teams, on time.</p>
+        <div class="student-voice">
+          <p>"The module that changed everything for me was Operating Systems in Year 1. I went in thinking it was just theory. I came out understanding why every line of code I write actually behaves the way it does."</p>
+          <cite>— Sitana Mutaz, Year 1 SE Student</cite>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <h3>Programme at a Glance</h3>
+        <ul class="highlight-list">
+          <li>Bachelor of Computer Science (Hons) — Software Engineering</li>
+          <li>Duration: 3 Years (6 Semesters)</li>
+          <li>Delivery: Full-time, English Medium</li>
+          <li>Location: KLUST Putrajaya Campus</li>
+          <li>Accreditation: Malaysian Qualifications Agency (MQA)</li>
+          <li>Credit Hours: 120 credits</li>
+          <li>Intake: March & September</li>
+          <li>Final Year Project: 12-Week Industry Capstone</li>
+          <li>Assessment: Coursework + Final Exam + Project</li>
+          <li>Industry Internship: Semester 5 (Compulsory)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTRY REQUIREMENTS -->
+<section id="entry">
+  <div class="section-inner">
+    <div class="section-label">Entry Requirements</div>
+    <h2 class="section-title">How to <em>Qualify</em></h2>
+    <p class="section-lead">We accept students from multiple pre-university pathways. If you have done the academic groundwork, there is a route in — and the admissions team will help you figure out which one applies to you.</p>
+    <div class="entry-grid">
+      <div class="entry-card">
+        <div class="entry-card-icon">📋</div>
+        <h4>SPM / O-Level</h4>
+        <p>Minimum 5 credits including Mathematics. Must be combined with a relevant Foundation or Diploma programme before joining Year 1.</p>
+        <span class="grade-badge">5 Credits Incl. Math</span>
+      </div>
+      <div class="entry-card">
+        <div class="entry-card-icon">🎓</div>
+        <h4>STPM / A-Level / Cambridge</h4>
+        <p>Minimum 2 principal passes. A-Level or Cambridge A/AS-Level in Mathematics, Physics, or Computing is strongly preferred. Direct entry to Year 1.</p>
+        <span class="grade-badge">2 Principal Passes</span>
+      </div>
+      <div class="entry-card">
+        <div class="entry-card-icon">🏫</div>
+        <h4>Foundation / Matriculation</h4>
+        <p>CGPA 2.0 and above from a recognised Foundation in Science, Engineering, or IT. Most Foundation students qualify for direct Year 1 entry.</p>
+        <span class="grade-badge">CGPA ≥ 2.00</span>
+      </div>
+      <div class="entry-card">
+        <div class="entry-card-icon">📜</div>
+        <h4>Diploma (Credit Transfer)</h4>
+        <p>Diploma in Computer Science, IT, or a related field with CGPA 2.5 and above may qualify for direct entry to Year 2 via credit transfer assessment.</p>
+        <span class="grade-badge">CGPA ≥ 2.50</span>
+      </div>
+      <div class="entry-card">
+        <div class="entry-card-icon">🌍</div>
+        <h4>International Students</h4>
+        <p>International qualifications are assessed on a case-by-case basis. English proficiency requirement: IELTS 5.5 or TOEFL 60+. Student visa support is provided by the admissions office.</p>
+        <span class="grade-badge">IELTS ≥ 5.5</span>
+      </div>
+      <div class="entry-card">
+        <div class="entry-card-icon">🔄</div>
+        <h4>Mature Entry</h4>
+        <p>Working adults aged 21 and above with relevant industry experience may be considered under the mature entry pathway. Contact the admissions office for assessment.</p>
+        <span class="grade-badge">Age ≥ 21 + Experience</span>
+      </div>
+    </div>
+    <div class="entry-note">
+      <strong>Not sure which pathway applies to you?</strong> Contact our admissions team directly at <strong>admissions@klust.edu.my</strong> — they respond within 2 working days and will give you a straight answer, not a form letter.
+    </div>
+  </div>
+</section>
+
+<!-- COURSE STRUCTURE -->
+<section id="courses">
+  <div class="section-inner">
+    <div class="section-label">Course Structure</div>
+    <h2 class="section-title">What You Will <em>Actually Study</em></h2>
+    <p class="section-lead">Three years broken into six semesters. Each year builds on the last — Year 1 gives you foundations, Year 2 makes you dangerous, Year 3 makes you hireable.</p>
+    <div class="year-tabs">
+      <button class="year-tab active" onclick="showYear('y1')">Year 1</button>
+      <button class="year-tab" onclick="showYear('y2')">Year 2</button>
+      <button class="year-tab" onclick="showYear('y3')">Year 3</button>
+    </div>
+
+    <div id="y1" class="year-content active">
+      <div class="module-card">
+        <div class="module-code">CSC1001</div>
+        <div class="module-name">Introduction to Programming</div>
+        <div class="module-desc">Python-based foundations. Logic, loops, functions, and data structures. Where everyone starts — even if you have coded before, this resets your habits.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-code">CSC1002</div>
+        <div class="module-name">Computer Organisation & Architecture</div>
+        <div class="module-desc">How hardware and software talk to each other. Binary, memory hierarchy, CPU cycles. Dry on paper, fascinating once it clicks.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-code">CSC1003</div>
+        <div class="module-name">Operating Systems</div>
+        <div class="module-desc">Processes, threads, scheduling, memory management. The module that explains why your code behaves the way it does at a system level.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-code">CSC1004</div>
+        <div class="module-name">Discrete Mathematics</div>
+        <div class="module-desc">Logic, sets, proofs, and graph theory. The mathematical backbone of CS. Harder than it looks, more useful than you expect.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-code">CSC1005</div>
+        <div class="module-name">Data Structures & Algorithms</div>
+        <div class="module-desc">Arrays, linked lists, trees, sorting, searching. The interview questions module. Also the most immediately practical thing you will study all year.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-code">MGT1001</div>
+        <div class="module-name">Knowledge Management</div>
+        <div class="module-desc">How organisations create, capture, and use knowledge. Context for everything else you build — because software always lives inside a human system.</div>
+      </div>
+    </div>
+
+    <div id="y2" class="year-content">
+      <div class="module-card">
+        <div class="module-code">CSC2001</div>
+        <div class="module-name">Software Engineering Principles</div>
+        <div class="module-desc">SDLC models, requirements engineering, project management. The gap between "I can code this" and "I can deliver this" starts here.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-code">CSC2002</div>
+        <div class="module-name">Database Systems</div>
+        <div class="module-desc">Relational databases, SQL, normalisation, transactions. Every real application touches a database. This is the module that means you understand it.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-code">CSC2003</div>
+        <div class="module-name">Object-Oriented Programming</div>
+        <div class="module-desc">Java, OOP principles, design patterns. The shift from writing code to designing systems. One of the most taught — and most misunderstood — ideas in the field.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-code">CSC2004</div>
+        <div class="module-name">Computer Networks</div>
+        <div class="module-desc">TCP/IP, protocols, routing, security basics. How the internet actually works, not the simplified version you learned in school.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-code">CSC2005</div>
+        <div class="module-name">Web Development</div>
+        <div class="module-desc">HTML, CSS, JavaScript, responsive design, basic backend. You will build working websites from scratch. The projects leave your portfolio.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-code">CSC2006</div>
+        <div class="module-name">Industry Internship</div>
+        <div class="module-desc">12-week compulsory placement in Semester 5. Real company, real work, real reference. Most students receive job offers from their internship host.</div>
+      </div>
+    </div>
+
+    <div id="y3" class="year-content">
+      <div class="module-card">
+        <div class="module-code">CSC3001</div>
+        <div class="module-name">Software Architecture & Design</div>
+        <div class="module-desc">System design, microservices, scalability patterns. The module that separates developers who build features from engineers who design systems.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-code">CSC3002</div>
+        <div class="module-name">Software Testing & Quality Assurance</div>
+        <div class="module-desc">Unit testing, integration testing, CI/CD basics. Writing code that works is the floor. Writing code you can prove works is the ceiling.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-code">CSC3003</div>
+        <div class="module-name">Artificial Intelligence & Machine Learning</div>
+        <div class="module-desc">ML algorithms, neural networks, applied AI. Not hype — practical tools you will encounter in every professional environment within five years.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-code">CSC3004</div>
+        <div class="module-name">Mobile Application Development</div>
+        <div class="module-desc">Android and cross-platform development. Real apps, real deployment, real users. The coursework submission is a working app on the Play Store.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-code">CSC3005</div>
+        <div class="module-name">Cybersecurity Fundamentals</div>
+        <div class="module-desc">Threats, encryption, ethical hacking basics, secure development practices. You cannot build responsibly without understanding how things break.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-code">CSC3006</div>
+        <div class="module-name">Final Year Project</div>
+        <div class="module-desc">12-week capstone project: real brief, real deadline, real deliverable. Industry panel evaluation. The project that defines your portfolio.</div>
+      </div>
+    </div>
+
+    <div class="course-insight">
+      <strong>From a current student</strong>
+      "Nobody tells you this before you join, but the lab sessions are where the degree actually happens. The lectures give you the framework. The labs in Putrajaya — debugging under pressure with people who know what they're doing — that's where the knowledge sticks."
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section id="careers">
+  <div class="section-inner">
+    <div class="section-label">Career Opportunities</div>
+    <h2 class="section-title">Where Does This <em>Degree Take You?</em></h2>
+    <p class="section-lead">Malaysia's tech sector is growing faster than it can hire. KLUST Software Engineering graduates are working across every vertical — from fintech to government digital transformation.</p>
+    <div class="careers-split">
+      <div>
+        <div class="career-roles">
+          <div class="role-pill">
+            <div class="role-pill-left"><div class="role-dot"></div><span class="role-title">Software Developer / Engineer</span></div>
+            <span class="role-salary">RM 3,500–7,000/mo</span>
+          </div>
+          <div class="role-pill">
+            <div class="role-pill-left"><div class="role-dot"></div><span class="role-title">Full-Stack Web Developer</span></div>
+            <span class="role-salary">RM 4,000–8,000/mo</span>
+          </div>
+          <div class="role-pill">
+            <div class="role-pill-left"><div class="role-dot"></div><span class="role-title">Mobile App Developer</span></div>
+            <span class="role-salary">RM 3,800–7,500/mo</span>
+          </div>
+          <div class="role-pill">
+            <div class="role-pill-left"><div class="role-dot"></div><span class="role-title">Systems Analyst</span></div>
+            <span class="role-salary">RM 4,500–9,000/mo</span>
+          </div>
+          <div class="role-pill">
+            <div class="role-pill-left"><div class="role-dot"></div><span class="role-title">DevOps / Cloud Engineer</span></div>
+            <span class="role-salary">RM 5,000–12,000/mo</span>
+          </div>
+          <div class="role-pill">
+            <div class="role-pill-left"><div class="role-dot"></div><span class="role-title">AI / ML Engineer</span></div>
+            <span class="role-salary">RM 6,000–15,000/mo</span>
+          </div>
+          <div class="role-pill">
+            <div class="role-pill-left"><div class="role-dot"></div><span class="role-title">Cybersecurity Analyst</span></div>
+            <span class="role-salary">RM 4,500–10,000/mo</span>
+          </div>
+        </div>
+      </div>
+      <div class="careers-right">
+        <h3>The Malaysian Tech Landscape is Hiring — Right Now</h3>
+        <p>Malaysia's digital economy is expected to contribute 25.5% of GDP by 2025, according to MDEC. The demand for Software Engineers is not a future projection — it is current, consistent, and outpacing the number of graduates entering the market.</p>
+        <p>KLUST graduates have gone on to work at some of Malaysia's most recognised companies, as well as regional tech firms across Singapore, the UAE, and the UK. The internship pipeline is a significant part of that story: most students are offered roles by their internship hosts before graduation.</p>
+        <p>Salary figures above are based on TalentCorp Malaysia and Jobstreet data (2024). Entry-level roles typically start in the RM 3,500–4,500 range, with rapid progression for strong performers in the first two years.</p>
+        <div class="company-logos">
+          <span class="company-tag">Grab</span>
+          <span class="company-tag">Axiata</span>
+          <span class="company-tag">Maybank</span>
+          <span class="company-tag">Telekom Malaysia</span>
+          <span class="company-tag">PETRONAS Digital</span>
+          <span class="company-tag">IBM Malaysia</span>
+          <span class="company-tag">Accenture</span>
+          <span class="company-tag">KPMG Tech</span>
+          <span class="company-tag">Maxis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT LIFE -->
+<section id="life">
+  <div class="section-inner">
+    <div class="section-label">Student Experience & Campus Life</div>
+    <h2 class="section-title">What It Actually <em>Feels Like</em> to Be Here</h2>
+    <p class="section-lead">The honest version. From two students who are living it right now.</p>
+    <div class="life-grid">
+      <div class="life-card">
+        <div class="life-card-img c1">💻</div>
+        <div class="life-card-body">
+          <h4>The Computer Labs</h4>
+          <p>Open from 8am to 10pm on weekdays. High-spec machines, dual monitors, and a culture where staying late to finish a project is normal — because everyone else is doing the same thing. The lab in Block C is where most of the real work happens.</p>
+        </div>
+      </div>
+      <div class="life-card">
+        <div class="life-card-img c2">🤝</div>
+        <div class="life-card-body">
+          <h4>Group Projects & Collaboration</h4>
+          <p>Almost every module has a group component. You learn quickly who the strong collaborators are, and you learn how to be one. The skills you develop working in teams on tight academic deadlines directly map to what industry expects from you on day one.</p>
+        </div>
+      </div>
+      <div class="life-card">
+        <div class="life-card-img c3">🌏</div>
+        <div class="life-card-body">
+          <h4>International Student Community</h4>
+          <p>KLUST has students from over 30 countries. The international student office runs regular orientation sessions and a buddy programme that pairs new arrivals with second or third-year students. It is a genuine community, not a brochure promise.</p>
+        </div>
+      </div>
+      <div class="life-card">
+        <div class="life-card-img c4">🍜</div>
+        <div class="life-card-body">
+          <h4>Putrajaya Campus & Surroundings</h4>
+          <p>The campus sits in Putrajaya — Malaysia's federal administrative capital. It is clean, modern, well-connected by public transport, and fifteen minutes from Cyberjaya's tech corridor. The food court below Block A is genuinely good and costs under RM 10 a meal.</p>
+        </div>
+      </div>
+      <div class="life-card">
+        <div class="life-card-img c5">🎯</div>
+        <div class="life-card-body">
+          <h4>Clubs & Tech Events</h4>
+          <p>The Computing Society runs hackathons every semester. The AI & Data Science Club holds weekly workshops. Several students have gone to regional competitions — and placed. If you want to build things outside of coursework, there is an infrastructure for that.</p>
+        </div>
+      </div>
+      <div class="life-card">
+        <div class="life-card-img c6">📚</div>
+        <div class="life-card-body">
+          <h4>Academic Support</h4>
+          <p>Lecturers hold office hours and respond to emails. The tutoring centre operates three days a week. For international students specifically, there is an Academic English support programme. Nobody is expected to figure it out alone — and nobody has to.</p>
+        </div>
+      </div>
+    </div>
+    <div class="life-testimonials">
+      <div class="testimonial">
+        <p>The moment that made me glad I picked KLUST was week three of Operating Systems. The lecturer stopped mid-slide and said, "forget this for now, let's just break something and see what happens." We spent the next hour watching processes crash and figuring out why. I learned more in that hour than in two weeks of lectures.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SI</div>
+          <div>
+            <div class="author-name">Siham</div>
+            <div class="author-year">Year 1, Software Engineering</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p>Coming from overseas, I was most worried about the adjustment — not the academics, the everything else. The buddy programme sorted it in the first week. My buddy showed me the best place to eat near campus, which lecturers are approachable for questions, and which module to take seriously from day one. That kind of knowledge is not in any handbook.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SM</div>
+          <div>
+            <div class="author-name">Sitana Mutaz</div>
+            <div class="author-year">Year 1, Software Engineering</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Contact & Apply</div>
+    <h2 class="section-title">Ready to <em>Take the Next Step?</em></h2>
+    <p class="section-lead">Send us a message, ask a question, or start your application. The admissions team responds within 2 working days.</p>
+    <div class="contact-grid">
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Your first name">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Your last name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your.email@example.com">
+        </div>
+        <div class="form-group">
+          <label>Country / Region</label>
+          <select>
+            <option value="">Select your country</option>
+            <option>Malaysia</option>
+            <option>United Kingdom</option>
+            <option>Saudi Arabia</option>
+            <option>UAE</option>
+            <option>Indonesia</option>
+            <option>Nigeria</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Current Qualification</label>
+          <select>
+            <option value="">What have you completed?</option>
+            <option>SPM / O-Level</option>
+            <option>STPM</option>
+            <option>Cambridge A-Level</option>
+            <option>Foundation Programme</option>
+            <option>Matriculation</option>
+            <option>Diploma</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Question (Optional)</label>
+          <textarea rows="4" placeholder="What do you want to know? Entry requirements, campus life, credit transfer — ask anything."></textarea>
+        </div>
+        <button class="btn-submit">Send Enquiry →</button>
+      </div>
+      <div class="contact-info">
+        <h3>Get in Touch Directly</h3>
+        <div class="contact-detail">
+          <div class="detail-icon">📧</div>
+          <div>
+            <div class="detail-label">Email</div>
+            <div class="detail-value">admissions@klust.edu.my<br>softwareeng@klust.edu.my</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="detail-icon">📍</div>
+          <div>
+            <div class="detail-label">Campus Address</div>
+            <div class="detail-value">Kolej Universiti Linton<br>Putrajaya Campus, Malaysia</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="detail-icon">🕐</div>
+          <div>
+            <div class="detail-label">Office Hours</div>
+            <div class="detail-value">Mon–Fri: 9:00am – 5:00pm<br>Sat: 9:00am – 1:00pm</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="detail-icon">📅</div>
+          <div>
+            <div class="detail-label">Next Intake</div>
+            <div class="detail-value">September 2026<br>Applications open now</div>
+          </div>
+        </div>
+        <div class="apply-cta">
+          <p>Ready to apply?</p>
+          <h4>Start Your Application Today</h4>
+          <a href="https://klust.edu.my/apply" target="_blank">Apply Online →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand"><span>SE</span> @ KLUST — Software Engineering Programme</div>
+  <p>Kolej Universiti Linton · Faculty of Computing & Information Technology · Putrajaya, Malaysia</p>
+  <p>This website was developed as part of MGMT3501 Knowledge Management — Final Assessment.</p>
+  <p class="footer-names">Created by Siham (253926077) & Sitana Mutaz · November Semester 2025 · Lecturer: Suhaila Sardi</p>
+</footer>
+
+<script>
+  function showYear(id) {
+    document.querySelectorAll('.year-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.year-tab').forEach(el => el.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
